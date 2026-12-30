@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supermercado Las Rosas</title>
+<meta name="claude:search" content="A bilingual-plus-Chinese website draft for a small neighbourhood supermarket offering WhatsApp ordering, pick-up and scheduled home delivery. Visitors tick products and quantities, then send the list as a pre-filled WhatsApp message, or book a holiday-rental fridge pack. Green and yellow grocery style with a simple shopfront illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--soft:light-dark(#f2f4ef,#1b211e);--ink:light-dark(#18211c,#eef2ee);--mute:light-dark(#5b665f,#a9b3ad);--green:#1f5c3a;--green2:light-dark(#e3eee6,#20352a);--sun:#ffc93c;--red:#c8371e;--line:light-dark(#dfe3dc,#2c3530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk","Microsoft YaHei","PingFang SC",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.note{background:var(--sun);color:#3a2c00;font-size:14px;text-align:center;padding:6px 12px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;text-decoration:none;color:var(--green)}
+:root[data-theme=dark] .logo{color:#8fd1a8}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;margin-inline-start:auto}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+.lang{display:flex;gap:4px}
+.lang button{border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.hero{background:var(--green);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center;padding-block:46px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px}
+.hero p{font-size:18px;margin:0 0 22px;color:#dcebe1}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn.wa{background:#25d366;color:#05310f}.btn.sun{background:var(--sun);color:#3a2c00}.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px;color:#dcebe1}
+.facts b{color:#fff}
+.hero svg{width:100%;height:auto;display:block}
+section{padding-block:52px}
+section.alt{background:var(--soft)}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 26px;max-width:62ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step b{display:block;font-size:19px;margin-bottom:4px}
+.step span{color:var(--mute)}.step .num{color:#fff}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.r,th.r{text-align:end}
+.shop{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.cats button{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.p{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.p .ph{height:64px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff}
+.p .n{font-weight:600;line-height:1.25}
+.p .pr{color:var(--mute);font-size:15px}
+.qty{display:flex;align-items:center;gap:6px;margin-top:auto}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:20px;cursor:pointer}
+.qty output{min-width:24px;text-align:center;font-weight:700}
+.cart{position:sticky;top:76px;background:var(--bg);border:2px solid var(--green);border-radius:18px;padding:18px}
+.cart h3{margin:0 0 10px;font-size:20px}
+.cart ul{list-style:none;margin:0 0 10px;padding:0;max-height:240px;overflow:auto}
+.cart li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.tot{font-weight:800;font-size:19px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.seg{display:flex;gap:6px}.seg label{flex:1;margin:0;display:flex;align-items:center;gap:6px;justify-content:center;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);cursor:pointer;min-height:44px}
+.seg input{width:auto}
+.warn{color:var(--red);font-size:14px;margin:8px 0 0}
+.small{font-size:14px;color:var(--mute)}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pack{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.pack.mid{border:2px solid var(--sun)}
+.pack .price{font-size:40px;font-weight:800;color:var(--green);line-height:1.1;margin:4px 0 10px}
+:root[data-theme=dark] .pack .price{color:#8fd1a8}
+.pack ul{padding-inline-start:18px;margin:0;color:var(--mute);font-size:15px}
+.form{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.form .full{grid-column:1/-1}
+.biz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.biz .step b{font-size:18px}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ph2{aspect-ratio:4/3;border-radius:14px;background:var(--green2);display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:10px}
+footer{background:#14201a;color:#cfd8d2;padding-block:40px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+footer h4{color:#fff;margin:0 0 8px}
+footer button{background:none;border:0;color:#cfd8d2;font:inherit;text-decoration:underline;cursor:pointer;padding:4px 0;display:block}
+dialog{border:0;border-radius:16px;max-width:640px;width:calc(100% - 32px);padding:24px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.blank{background:var(--sun);color:#3a2c00;padding:0 4px;border-radius:4px}
+@media(max-width:860px){.hero .wrap,.shop,.form,.biz{grid-template-columns:minmax(0,1fr)}.cart{position:static}.packs,.steps{grid-template-columns:minmax(0,1fr)}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+</style>
+</head>
+<body>
+<div class="note" data-t="note">Borrador: número de WhatsApp y precios de ejemplo.</div>
+<header><div class="wrap">
+ <a class="logo" href="#top">Supermercado Las Rosas</a>
+ <nav>
+  <a href="#como" data-t="nav1">Cómo funciona</a>
+  <a href="#tienda" data-t="nav2">Hacer pedido</a>
+  <a href="#packs" data-t="nav3">Packs vacacionales</a>
+  <a href="#empresas" data-t="nav4">Empresas</a>
+ </nav>
+ <div class="lang" role="group" aria-label="Idioma / Language / 语言">
+  <button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button><button data-l="zh" aria-pressed="false">中文</button>
+ </div>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+ <div>
+  <h1 data-t="h1">Tu súper de Las Rosas, ahora también a domicilio</h1>
+  <p data-t="hp">Elige tus productos, envía la lista por WhatsApp y recógela en tienda o te la llevamos a casa.</p>
+  <div class="btns">
+   <a class="btn sun" href="#tienda" data-t="b1">Hacer pedido</a>
+   <a class="btn ghost" href="#packs" data-t="b2">Pack para tu apartamento</a>
+  </div>
+  <div class="facts"><span data-t="f1"><b>Recogida gratis</b> en tienda</span><span data-t="f2"><b>Entregas</b> martes a sábado, 17–19 h</span><span data-t="f3"><b>Pedido mínimo</b> 30 €</span></div>
+ </div>
+ <svg viewBox="0 0 520 360" role="img" aria-label="Tienda y furgoneta de reparto">
+  <rect x="0" y="300" width="520" height="60" fill="#174a2e"/>
+  <rect x="40" y="110" width="300" height="190" fill="#fff"/>
+  <path d="M30 110h320l-20-50H50z" fill="#ffc93c"/>
+  <g fill="#c8371e"><path d="M50 60h28l-6 50H34z"/><path d="M106 60h28l-2 50h-34z"/><path d="M162 60h28l2 50h-34z"/><path d="M218 60h28l6 50h-34z"/><path d="M274 60h28l10 50h-34z"/></g>
+  <rect x="60" y="140" width="120" height="100" fill="#cfe5d6"/>
+  <g fill="#1f5c3a"><circle cx="85" cy="200" r="14"/><circle cx="115" cy="205" r="12"/><circle cx="148" cy="198" r="15"/></g>
+  <g fill="#ffc93c"><rect x="75" y="160" width="18" height="24" rx="3"/><rect x="100" y="158" width="18" height="26" rx="3"/></g>
+  <rect x="205" y="150" width="110" height="150" fill="#1f5c3a"/>
+  <rect x="215" y="160" width="40" height="130" fill="#cfe5d6"/><rect x="265" y="160" width="40" height="130" fill="#cfe5d6"/>
+  <text x="190" y="96" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-weight="800" font-size="22" fill="#174a2e">LAS ROSAS</text>
+  <g transform="translate(330 220)">
+   <rect x="0" y="0" width="150" height="70" rx="10" fill="#fff"/>
+   <path d="M150 20h28l14 26v24h-42z" fill="#ffc93c"/>
+   <rect x="156" y="26" width="18" height="16" fill="#cfe5d6"/>
+   <rect x="12" y="20" width="110" height="8" rx="4" fill="#1f5c3a"/>
+   <circle cx="35" cy="76" r="15" fill="#18211c"/><circle cx="35" cy="76" r="6" fill="#ddd"/>
+   <circle cx="160" cy="76" r="15" fill="#18211c"/><circle cx="160" cy="76" r="6" fill="#ddd"/>
+  </g>
+  <g fill="#ffc93c"><circle cx="440" cy="60" r="28"/></g>
+ </svg>
+</div></div>
+
+<section id="como"><div class="wrap">
+ <h2 data-t="c_h">Cómo funciona</h2>
+ <p class="lead" data-t="c_p">Sin descargar nada. Todo por WhatsApp.</p>
+ <div class="steps">
+  <div class="step"><span class="num">1</span><b data-t="s1b">Elige</b><span data-t="s1">Marca los productos y cantidades en esta página, o escríbenos tu lista directamente.</span></div>
+  <div class="step"><span class="num">2</span><b data-t="s2b">Envía por WhatsApp</b><span data-t="s2">Te confirmamos precio, disponibilidad y hora. Si falta algo, te preguntamos antes de cambiarlo.</span></div>
+  <div class="step"><span class="num">3</span><b data-t="s3b">Recoge o recibe</b><span data-t="s3">Recogida gratis en tienda, o entrega en tu zona el día fijado.</span></div>
+ </div>
+ <table>
+  <thead><tr><th data-t="t_z">Zona</th><th data-t="t_d">Días de entrega</th></tr></thead>
+  <tbody>
+   <tr><td>Las Rosas · Las Galletas · Costa del Silencio</td><td data-t="t_d1">Martes y viernes, 17–19 h</td></tr>
+   <tr><td>Guargacho · Cabo Blanco · Golf del Sur</td><td data-t="t_d2">Miércoles y sábado, 17–19 h</td></tr>
+   <tr><td data-t="t_o">Otras zonas</td><td data-t="t_d3">Consúltanos</td></tr>
+  </tbody>
+ </table>
+ <table>
+  <thead><tr><th data-t="f_a">Importe del pedido</th><th class="r" data-t="f_b">Gastos de envío</th></tr></thead>
+  <tbody>
+   <tr><td data-t="f_r1">Menos de 30 €</td><td class="r" data-t="f_v1">Solo recogida en tienda</td></tr>
+   <tr><td>30 – 49,99 €</td><td class="r">5,90 €</td></tr>
+   <tr><td>50 – 79,99 €</td><td class="r">3,90 €</td></tr>
+   <tr><td data-t="f_r4">80 € o más</td><td class="r" data-t="f_v4">Gratis en día de entrega</td></tr>
+  </tbody>
+ </table>
+ <p class="small" data-t="f_n">Agua por cajas y pedidos muy pesados: precio a consultar. No vendemos tabaco ni alcohol por WhatsApp.</p>
+</div></section>
+
+<section class="alt" id="tienda"><div class="wrap">
+ <h2 data-t="sh_h">Hacer pedido</h2>
+ <p class="lead" data-t="sh_p">Estos son nuestros productos más pedidos. ¿Buscas otra cosa? Añádela en la nota.</p>
+ <div class="shop">
+  <div>
+   <input class="search" id="q" type="search" placeholder="Buscar…" data-tp="ph_q">
+   <div class="cats" id="cats"></div>
+   <div class="grid" id="grid"></div>
+   <p class="small" data-t="sample">Precios de ejemplo.</p>
+  </div>
+  <aside class="cart">
+   <h3 data-t="ct_h">Tu pedido</h3>
+   <ul id="lines"></ul>
+   <div class="row"><span data-t="ct_s">Productos</span><b id="sub">0,00 €</b></div>
+   <div class="seg" role="radiogroup">
+    <label><input type="radio" name="mode" id="m_pick" value="pick" checked> <span data-t="m_p">Recoger</span></label>
+    <label><input type="radio" name="mode" id="m_del" value="del"> <span data-t="m_d">A domicilio</span></label>
+   </div>
+   <div id="delBox" hidden>
+    <label for="zone" data-t="t_z">Zona</label>
+    <select id="zone">
+     <option value="A">Las Rosas · Las Galletas · Costa del Silencio</option>
+     <option value="B">Guargacho · Cabo Blanco · Golf del Sur</option>
+     <option value="X" data-t="t_o">Otras zonas</option>
+    </select>
+    <label for="addr" data-t="ad">Dirección</label>
+    <input id="addr" autocomplete="street-address">
+   </div>
+   <label for="when" data-t="wh">Día y hora preferidos</label>
+   <input id="when">
+   <label for="cname" data-t="nm">Nombre</label>
+   <input id="cname" autocomplete="name">
+   <label for="swap" data-t="sw">Si falta un producto</label>
+   <select id="swap"><option value="ask" data-t="sw1">Preguntadme</option><option value="sim" data-t="sw2">Cambiar por uno similar</option><option value="no" data-t="sw3">Quitarlo</option></select>
+   <label for="note" data-t="nt">Nota (otros productos, piso, etc.)</label>
+   <textarea id="note" rows="2"></textarea>
+   <div class="row"><span data-t="ct_f">Envío</span><b id="fee">—</b></div>
+   <div class="row tot"><span>Total</span><span id="tot">0,00 €</span></div>
+   <p class="warn" id="warn" hidden></p>
+   <a class="btn wa" id="send" href="#" style="width:100%;margin-top:12px" data-t="snd">Enviar por WhatsApp</a>
+   <p class="small" data-t="ct_n">El total es orientativo; te confirmamos el precio final por WhatsApp.</p>
+  </aside>
+ </div>
+</div></section>
+
+<section id="packs"><div class="wrap">
+ <h2 data-t="pk_h">Llega a tu apartamento con la nevera llena</h2>
+ <p class="lead" data-t="pk_p">Para turistas, propietarios y gestores de alquiler vacacional. Reserva con 48 horas de antelación; pago por adelantado.</p>
+ <div class="packs" id="packList"></div>
+ <form class="form" id="pform">
+  <div><label for="p_pack" data-t="pf1">Pack</label><select id="p_pack"></select></div>
+  <div><label for="p_date" data-t="pf2">Fecha de llegada</label><input id="p_date" type="date"></div>
+  <div><label for="p_ppl" data-t="pf3">Personas</label><input id="p_ppl" type="number" min="1" max="20" value="2"></div>
+  <div><label for="p_fridge" data-t="pf4">Entrega</label><select id="p_fridge"><option value="door" data-t="pf4a">En la puerta / recepción</option><option value="fridge" data-t="pf4b">Dentro, en la nevera (+24,90 €)</option></select></div>
+  <div class="full"><label for="p_addr" data-t="pf5">Dirección del apartamento</label><input id="p_addr"></div>
+  <div><label for="p_name" data-t="nm">Nombre</label><input id="p_name" autocomplete="name"></div>
+  <div><label for="p_extra" data-t="pf6">Extras o alergias</label><input id="p_extra"></div>
+  <p class="small full" data-t="pf7">No escribas el código de la puerta aquí: te lo pediremos por WhatsApp y lo borramos después de la entrega.</p>
+  <p class="warn full" id="pwarn" hidden></p>
+  <div class="full"><button class="btn wa" type="submit" data-t="pf8">Reservar por WhatsApp</button></div>
+ </form>
+</div></section>
+
+<section class="alt" id="empresas"><div class="wrap">
+ <h2 data-t="bz_h">Para empresas</h2>
+ <p class="lead" data-t="bz_p">Gestores de alquiler vacacional, empresas de limpieza, bares, restaurantes y oficinas de la zona.</p>
+ <div class="biz">
+  <div class="step"><b data-t="bz1b">Packs para tus huéspedes</b><span data-t="bz1">Preparamos la compra antes de cada llegada. Precio especial a partir de 10 packs al mes.</span></div>
+  <div class="step"><b data-t="bz2b">Reposición semanal</b><span data-t="bz2">Agua, café, leche, productos de limpieza: el mismo día cada semana.</span></div>
+  <div class="step"><b data-t="bz3b">Pedidos urgentes</b><span data-t="bz3">¿Te falta algo para hoy? Escríbenos y te decimos si podemos llevarlo.</span></div>
+  <div class="step"><b data-t="bz4b">Pack de muestra gratis</b><span data-t="bz4">Para gestores: te dejamos un pack de prueba para que lo vean tus clientes.</span></div>
+ </div>
+ <div class="btns" style="margin-top:20px"><a class="btn wa" id="bizBtn" href="#" data-t="bz_b">Hablar por WhatsApp</a></div>
+</div></section>
+
+<section id="especial"><div class="wrap">
+ <h2 data-t="sp_h">Productos difíciles de encontrar</h2>
+ <p class="lead" data-t="sp_p">Productos de importación y de otros países. Pregúntanos: también enviamos a otras zonas de la isla.</p>
+ <div class="spec">
+  <div class="ph2" data-t="ph">Foto de la tienda</div><div class="ph2" data-t="ph">Foto de la tienda</div><div class="ph2" data-t="ph">Foto de la tienda</div><div class="ph2" data-t="ph">Foto de la tienda</div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div><h4>Supermercado Las Rosas</h4><span data-t="ft1">Las Rosas, Arona, Tenerife</span><br><span data-t="ft2">WhatsApp</span>: <span id="waText"></span></div>
+ <div><h4 data-t="ft3">Horario</h4><span class="blank" data-t="ft4">Horario por completar</span></div>
+ <div><h4 data-t="ft5">Legal</h4><button data-dlg="legal" data-t="lg1">Aviso legal</button><button data-dlg="priv" data-t="lg2">Privacidad</button><span class="small" data-t="lg3">Esta web no usa cookies de seguimiento.</span></div>
+</div></footer>
+
+<dialog id="legal"><h3 data-t="lg1">Aviso legal</h3>
+ <p data-t="lgt">Titular: <span class="blank">nombre o empresa</span> · NIF: <span class="blank">por completar</span> · Dirección: <span class="blank">por completar</span>, 38631 Arona, Santa Cruz de Tenerife · Contacto: WhatsApp.</p>
+ <form method="dialog"><button class="btn sun" data-t="cl">Cerrar</button></form></dialog>
+<dialog id="priv"><h3 data-t="lg2">Privacidad</h3>
+ <p data-t="pvt">Usamos tu nombre, teléfono y dirección solo para preparar y entregar tu pedido. Los mensajes de ofertas son opcionales y puedes darte de baja cuando quieras. Puedes pedir que borremos tus datos, salvo los que la ley nos obliga a guardar (por ejemplo, facturas). Responsable: <span class="blank">nombre o empresa</span>.</p>
+ <form method="dialog"><button class="btn sun" data-t="cl">Cerrar</button></form></dialog>
+
+<script>
+{
+const WA='34600000000'; // 示例号码，上线前换成店里的 WhatsApp
+const T={
+es:{},
+en:{note:'Draft: sample WhatsApp number and prices.',nav1:'How it works',nav2:'Order',nav3:'Holiday packs',nav4:'Business',
+h1:'Your Las Rosas supermarket, now delivering too',hp:'Pick your groceries, send the list on WhatsApp, and collect in store or get it delivered.',b1:'Start an order',b2:'Fridge pack for your rental',
+f1:'<b>Free pick-up</b> in store',f2:'<b>Deliveries</b> Tue–Sat, 5–7 pm',f3:'<b>Minimum order</b> €30',
+c_h:'How it works',c_p:'Nothing to download. Everything by WhatsApp.',s1b:'Choose',s1:'Tick products and quantities on this page, or just send us your list.',s2b:'Send on WhatsApp',s2:"We confirm price, availability and time. If something is missing, we ask before swapping it.",s3b:'Collect or receive',s3:'Free pick-up in store, or delivery to your area on the set day.',
+t_z:'Area',t_d:'Delivery days',t_d1:'Tuesday and Friday, 5–7 pm',t_d2:'Wednesday and Saturday, 5–7 pm',t_o:'Other areas',t_d3:'Ask us',
+f_a:'Order value',f_b:'Delivery fee',f_r1:'Under €30',f_v1:'Store pick-up only',f_r4:'€80 or more',f_v4:'Free on delivery days',f_n:'Cases of water and very heavy orders: price on request. We do not sell tobacco or alcohol via WhatsApp.',
+sh_h:'Start an order',sh_p:'These are our most popular products. Looking for something else? Add it in the note.',ph_q:'Search…',sample:'Sample prices.',
+ct_h:'Your order',ct_s:'Products',m_p:'Pick-up',m_d:'Delivery',ad:'Address',wh:'Preferred day and time',nm:'Name',sw:'If a product is missing',sw1:'Ask me',sw2:'Swap for a similar one',sw3:'Leave it out',nt:'Note (other products, floor, etc.)',ct_f:'Delivery',snd:'Send on WhatsApp',ct_n:'The total is an estimate; we confirm the final price on WhatsApp.',
+pk_h:'Arrive to a full fridge',pk_p:'For tourists, owners and holiday-rental managers. Book 48 hours ahead; pay in advance.',pf1:'Pack',pf2:'Arrival date',pf3:'People',pf4:'Delivery',pf4a:'At the door / reception',pf4b:'Inside, in the fridge (+€24.90)',pf5:'Apartment address',pf6:'Extras or allergies',pf7:"Don't write the door code here: we'll ask on WhatsApp and delete it after delivery.",pf8:'Book on WhatsApp',
+bz_h:'For businesses',bz_p:'Holiday-rental managers, cleaning companies, bars, restaurants and offices nearby.',bz1b:'Packs for your guests',bz1:'We stock the fridge before each arrival. Special price from 10 packs a month.',bz2b:'Weekly restocking',bz2:'Water, coffee, milk, cleaning products: same day every week.',bz3b:'Urgent orders',bz3:'Missing something today? Message us and we tell you if we can bring it.',bz4b:'Free sample pack',bz4:'For managers: we leave a trial pack so your guests can try it.',bz_b:'Talk on WhatsApp',
+sp_h:'Hard-to-find products',sp_p:'Imported products and goods from other countries. Ask us: we also ship to other parts of the island.',ph:'Shop photo',
+ft1:'Las Rosas, Arona, Tenerife',ft2:'WhatsApp',ft3:'Opening hours',ft4:'Hours to be added',ft5:'Legal',lg1:'Legal notice',lg2:'Privacy',lg3:'This site uses no tracking cookies.',
+lgt:'Owner: <span class="blank">name or company</span> · Tax ID (NIF): <span class="blank">to be added</span> · Address: <span class="blank">to be added</span>, 38631 Arona, Santa Cruz de Tenerife · Contact: WhatsApp.',
+pvt:'We use your name, phone and address only to prepare and deliver your order. Offer messages are optional and you can unsubscribe at any time. You can ask us to delete your data, except what the law requires us to keep (for example, invoices). Controller: <span class="blank">name or company</span>.',cl:'Close',
+w_min:'Delivery from €30. Under that, choose pick-up.',w_empty:'Add at least one product.',w_other:'Other areas: we confirm the fee on WhatsApp.',w_date:'Please book at least 48 hours ahead.',w_fill:'Please fill in date, address and name.',free:'Free',ask:'To confirm',
+all:'All',per:'pack'},
+zh:{note:'草稿：WhatsApp 号码和价格都是示例。',nav1:'怎么下单',nav2:'选货下单',nav3:'度假屋套餐',nav4:'企业客户',
+h1:'Las Rosas 的社区超市，现在也送货上门',hp:'在网页上选好商品，用 WhatsApp 发给我们，可以到店自提，也可以送货上门。',b1:'开始选货',b2:'度假屋冰箱套餐',
+f1:'<b>到店自提</b>免费',f2:'<b>送货</b>周二到周六 17–19 点',f3:'<b>起送</b> 30 欧元',
+c_h:'怎么下单',c_p:'不用下载 App，全部用 WhatsApp。',s1b:'选货',s1:'在这个页面勾选商品和数量，或者直接发清单给我们。',s2b:'用 WhatsApp 发送',s2:'我们确认价格、有没有货和时间。缺货时先问你，不会随便换。',s3b:'自提或收货',s3:'到店自提免费，或在固定送货日送到你的片区。',
+t_z:'片区',t_d:'送货日',t_d1:'周二、周五 17–19 点',t_d2:'周三、周六 17–19 点',t_o:'其他地区',t_d3:'请先问我们',
+f_a:'商品金额',f_b:'送货费',f_r1:'不到 30 欧元',f_v1:'只能到店自提',f_r4:'80 欧元以上',f_v4:'送货日免运费',f_n:'整箱水和很重的订单另外报价。WhatsApp 不接烟、酒订单。',
+sh_h:'选货下单',sh_p:'这些是最常买的商品。要别的东西，写在备注里。',ph_q:'搜索…',sample:'价格是示例。',
+ct_h:'你的订单',ct_s:'商品',m_p:'到店自提',m_d:'送货上门',ad:'地址',wh:'希望哪天几点',nm:'姓名',sw:'缺货时',sw1:'先问我',sw2:'换类似的',sw3:'不要了',nt:'备注（其他商品、楼层等）',ct_f:'送货费',snd:'用 WhatsApp 发送',ct_n:'合计只是估算，最终价格我们在 WhatsApp 上确认。',
+pk_h:'一到度假屋，冰箱里就有吃的',pk_p:'给游客、房东和度假屋管理公司。至少提前 48 小时预约，先付款。',pf1:'套餐',pf2:'入住日期',pf3:'人数',pf4:'送到哪里',pf4a:'放门口 / 前台',pf4b:'进屋放进冰箱（+24.90 欧元）',pf5:'度假屋地址',pf6:'加购或过敏',pf7:'门锁密码不要写在这里：我们会在 WhatsApp 上问，送完就删除。',pf8:'用 WhatsApp 预约',
+bz_h:'企业客户',bz_p:'度假屋管理公司、保洁公司、酒吧、餐馆和附近的办公室。',bz1b:'给你的客人备货',bz1:'每次客人入住前把冰箱备好。每月 10 个套餐以上有优惠价。',bz2b:'每周定期补货',bz2:'水、咖啡、牛奶、清洁用品：每周固定一天送。',bz3b:'急单',bz3:'今天缺东西？发消息给我们，告诉你能不能送。',bz4b:'免费样品包',bz4:'给管理公司：先放一个样品包，让你的客人试试。',bz_b:'WhatsApp 联系',
+sp_h:'别处不好买的商品',sp_p:'进口商品和其他国家的特色货。欢迎来问，岛上其他地区也可以送。',ph:'店里照片',
+ft1:'Las Rosas, Arona, Tenerife',ft2:'WhatsApp',ft3:'营业时间',ft4:'营业时间待补',ft5:'法律信息',lg1:'法律声明',lg2:'隐私说明',lg3:'本网站不使用跟踪 Cookie。',
+lgt:'经营者：<span class="blank">姓名或公司名</span> · 税号 NIF：<span class="blank">待补</span> · 地址：<span class="blank">待补</span>，38631 Arona, Santa Cruz de Tenerife · 联系方式：WhatsApp。',
+pvt:'你的姓名、电话和地址只用来备货和送货。优惠消息可选，随时可以退订。你可以要求删除资料，但法律要求保留的（例如发票）除外。负责人：<span class="blank">姓名或公司名</span>。',cl:'关闭',
+w_min:'满 30 欧元才送货，不到 30 欧元请选到店自提。',w_empty:'请至少选一样商品。',w_other:'其他地区：送货费在 WhatsApp 上确认。',w_date:'请至少提前 48 小时预约。',w_fill:'请填入住日期、地址和姓名。',free:'免费',ask:'待确认',
+all:'全部',per:'套餐'}};
+const ES={w_min:'Entrega a partir de 30 €. Por debajo, elige recogida.',w_empty:'Añade al menos un producto.',w_other:'Otras zonas: te confirmamos el envío por WhatsApp.',w_date:'Reserva con al menos 48 horas de antelación.',w_fill:'Rellena fecha, dirección y nombre.',free:'Gratis',ask:'A confirmar',all:'Todo',per:'pack'};
+// 抓取页面里的西语原文作为 es 词典
+document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(!(k in T.es))T.es[k]=e.innerHTML});
+document.querySelectorAll('[data-tp]').forEach(e=>{T.es[e.dataset.tp]=e.placeholder});
+Object.assign(T.es,ES);
+const CAT={fresh:['Frescos','Fresh','生鲜'],dairy:['Lácteos y huevos','Dairy & eggs','奶和蛋'],pantry:['Despensa','Pantry','粮油干货'],drinks:['Bebidas','Drinks','饮料'],home:['Hogar','Household','日用品'],spec:['Especiales','Specialities','特色商品']};
+const COL={fresh:'#3d8b4f',dairy:'#4a7fb0',pantry:'#b07a2a',drinks:'#2a8f9a',home:'#7a5aa6',spec:'#c8371e'};
+// [类别, 西语, 英语, 中文, 示例价]
+const P=[
+['fresh','Plátanos de Canarias (1 kg)','Canary bananas (1 kg)','加那利香蕉（1 公斤）',2.2],['fresh','Tomates (1 kg)','Tomatoes (1 kg)','番茄（1 公斤）',2.4],['fresh','Patatas (2 kg)','Potatoes (2 kg)','土豆（2 公斤）',2.9],['fresh','Cebollas (1 kg)','Onions (1 kg)','洋葱（1 公斤）',1.6],['fresh','Lechuga','Lettuce','生菜',1.1],['fresh','Manzanas (1 kg)','Apples (1 kg)','苹果（1 公斤）',2.5],['fresh','Pechuga de pollo (500 g)','Chicken breast (500 g)','鸡胸肉（500 克）',4.2],
+['dairy','Leche entera (1 L)','Whole milk (1 L)','全脂牛奶（1 升）',1.15],['dairy','Huevos (12)','Eggs (12)','鸡蛋（12 个）',3.1],['dairy','Yogur natural (4)','Natural yoghurt (4)','原味酸奶（4 杯）',1.6],['dairy','Mantequilla (250 g)','Butter (250 g)','黄油（250 克）',2.8],['dairy','Queso en lonchas','Sliced cheese','奶酪片',2.3],['dairy','Jamón cocido en lonchas','Sliced ham','火腿片',2.5],
+['pantry','Pan de molde','Sliced bread','吐司面包',1.9],['pantry','Arroz (1 kg)','Rice (1 kg)','大米（1 公斤）',1.7],['pantry','Pasta (500 g)','Pasta (500 g)','意面（500 克）',1.1],['pantry','Tomate frito','Tomato sauce','番茄酱',1.2],['pantry','Aceite de oliva (1 L)','Olive oil (1 L)','橄榄油（1 升）',8.9],['pantry','Café molido (250 g)','Ground coffee (250 g)','咖啡粉（250 克）',3.6],['pantry','Azúcar (1 kg)','Sugar (1 kg)','白糖（1 公斤）',1.4],['pantry','Galletas','Biscuits','饼干',1.8],
+['drinks','Agua (6 × 1,5 L)','Water (6 × 1.5 L)','矿泉水（6 × 1.5 升）',3.2],['drinks','Zumo de naranja (1 L)','Orange juice (1 L)','橙汁（1 升）',1.9],['drinks','Refresco de cola (2 L)','Cola (2 L)','可乐（2 升）',2.1],['drinks','Agua con gas (1 L)','Sparkling water (1 L)','气泡水（1 升）',0.9],
+['home','Papel higiénico (6)','Toilet paper (6)','卫生纸（6 卷）',3.4],['home','Papel de cocina (2)','Kitchen roll (2)','厨房纸（2 卷）',2.2],['home','Lavavajillas','Washing-up liquid','洗洁精',1.9],['home','Bolsas de basura','Bin bags','垃圾袋',1.8],['home','Protector solar 50','Sun cream SPF 50','防晒霜 SPF50',9.5],
+['spec','Mojo picón','Mojo picón sauce','加那利 mojo 辣酱',2.9],['spec','Queso canario','Canarian cheese','加那利奶酪',6.5],['spec','Salsa de soja','Soy sauce','酱油',2.6],['spec','Fideos de arroz','Rice noodles','米粉',1.9]];
+const PACKS=[[49,['Básico','Basic','基础包'],['2 personas, 2–3 días','2 people, 2–3 days','2 人 2–3 天'],[['Agua, leche, huevos, pan','Water, milk, eggs, bread','水、牛奶、鸡蛋、面包'],['Mantequilla, queso, jamón','Butter, cheese, ham','黄油、奶酪、火腿'],['Café, azúcar, zumo, fruta','Coffee, sugar, juice, fruit','咖啡、糖、果汁、水果'],['Papel higiénico y de cocina','Toilet paper and kitchen roll','卫生纸、厨房纸']]],
+[89,['Familiar','Family','家庭包'],['4 personas, 3–4 días','4 people, 3–4 days','4 人 3–4 天'],[['Todo el pack básico','Everything in Basic','基础包全部'],['Yogures, pasta, arroz, salsa','Yoghurts, pasta, rice, sauce','酸奶、意面、米、酱'],['Pollo o salchichas, verduras','Chicken or sausages, vegetables','鸡肉或香肠、蔬菜'],['Snacks para niños, bolsas de basura','Kids’ snacks, bin bags','儿童零食、垃圾袋']]],
+[129,['Premium','Premium','高级包'],['Con productos locales','With local produce','含当地特产'],[['Todo el pack familiar','Everything in Family','家庭包全部'],['Plátanos y queso canario','Canary bananas and cheese','加那利香蕉和奶酪'],['Mojo, jamón, frutos secos','Mojo, ham, nuts','mojo 酱、火腿、坚果'],['Chocolate, agua con gas','Chocolate, sparkling water','巧克力、气泡水']]]];
+const LI={es:0,en:1,zh:2};
+let lang='es',cat='all';const cart={};
+const $=i=>document.getElementById(i);
+const eur=n=>lang==='en'?'€'+n.toFixed(2):n.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=k=>(T[lang][k]??T.es[k]??k);
+function setLang(l){lang=l;document.documentElement.lang=l==='zh'?'zh-CN':l;
+ document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=t(e.dataset.t)});
+ document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=t(e.dataset.tp)});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ try{localStorage.setItem('lr_lang',l)}catch(e){}
+ renderCats();renderGrid();renderCart();renderPacks()}
+function renderCats(){const keys=['all',...Object.keys(CAT)];$('cats').innerHTML=keys.map(k=>`<button data-c="${k}" aria-pressed="${k===cat}">${esc(k==='all'?t('all'):CAT[k][LI[lang]])}</button>`).join('')}
+function renderGrid(){const q=$('q').value.trim().toLowerCase();
+ $('grid').innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>(cat==='all'||p[0]===cat)&&(!q||(p[1]+p[2]+p[3]).toLowerCase().includes(q))).map(([p,i])=>{const n=p[1+LI[lang]];
+  return `<div class="p"><div class="ph" style="background:${COL[p[0]]}">${esc(n.slice(0,1))}</div><div class="n">${esc(n)}</div><div class="pr">${eur(p[4])}</div><div class="qty"><button data-i="${i}" data-d="-1" aria-label="−">−</button><output>${cart[i]||0}</output><button data-i="${i}" data-d="1" aria-label="+">+</button></div></div>`}).join('')}
+function sub(){return Object.entries(cart).reduce((a,[i,q])=>a+P[i][4]*q,0)}
+function fee(s){if(!$('m_del').checked)return 0;if($('zone').value==='X')return null;if(s<30)return NaN;if(s<50)return 5.9;if(s<80)return 3.9;return 0}
+function renderCart(){const ids=Object.keys(cart).filter(i=>cart[i]>0);
+ $('lines').innerHTML=ids.map(i=>`<li><span>${cart[i]} × ${esc(P[i][1+LI[lang]])}</span><span>${eur(P[i][4]*cart[i])}</span></li>`).join('');
+ const s=sub(),f=fee(s);$('sub').textContent=eur(s);$('delBox').hidden=!$('m_del').checked;
+ let w='';if(!ids.length)w=t('w_empty');else if(Number.isNaN(f))w=t('w_min');else if(f===null)w=t('w_other');
+ $('fee').textContent=!$('m_del').checked?t('free'):f===null||Number.isNaN(f)?t('ask'):f===0?t('free'):eur(f);
+ $('tot').textContent=eur(s+(f>0?f:0));$('warn').textContent=w;$('warn').hidden=!w;
+ const ok=ids.length&&!Number.isNaN(f);
+ const L=[lang==='zh'?'你好，我想下单：':lang==='en'?'Hi, I would like to order:':'Hola, quiero hacer un pedido:'];
+ ids.forEach(i=>L.push(`- ${cart[i]} × ${P[i][1+LI[lang]]}${lang==='zh'?'':' ('+P[i][3]+')'}`));
+ L.push('','💶 '+eur(s)+(lang==='zh'?'（估算）':lang==='en'?' (estimate)':' (aprox.)'));
+ L.push((lang==='zh'?'方式：':lang==='en'?'Mode: ':'Modo: ')+($('m_del').checked?t('m_d')+(lang==='zh'?'':' / 送货上门')+' · '+$('zone').selectedOptions[0].text+' · '+$('addr').value:t('m_p')+(lang==='zh'?'':' / 到店自提')));
+ if($('when').value)L.push((lang==='zh'?'时间：':lang==='en'?'When: ':'Cuándo: ')+$('when').value);
+ L.push(t('sw')+(lang==='zh'?'：':': ')+$('swap').selectedOptions[0].text);
+ if($('note').value)L.push((lang==='zh'?'备注：':lang==='en'?'Note: ':'Nota: ')+$('note').value);
+ if($('cname').value)L.push((lang==='zh'?'姓名：':lang==='en'?'Name: ':'Nombre: ')+$('cname').value);
+ const a=$('send');a.href=ok?'https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n')):'#tienda';a.style.opacity=ok?1:.5;a.setAttribute('aria-disabled',!ok)}
+function renderPacks(){const l=LI[lang];
+ $('packList').innerHTML=PACKS.map((p,i)=>`<div class="pack${i===1?' mid':''}"><b style="font-size:22px">${esc(p[1][l])}</b><span class="small">${esc(p[2][l])}</span><div class="price">${eur(p[0])}</div><ul>${p[3].map(x=>`<li>${esc(x[l])}</li>`).join('')}</ul></div>`).join('');
+ const cur=$('p_pack').value;$('p_pack').innerHTML=PACKS.map((p,i)=>`<option value="${i}">${esc(p[1][l])} · ${eur(p[0])}</option>`).join('');if(cur)$('p_pack').value=cur}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderCats();renderGrid()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=b.dataset.i;cart[i]=Math.max(0,(cart[i]||0)+ +b.dataset.d);if(!cart[i])delete cart[i];b.parentNode.querySelector('output').textContent=cart[i]||0;renderCart()});
+$('q').addEventListener('input',renderGrid);
+['m_pick','m_del','zone','addr','when','cname','swap','note'].forEach(i=>{$(i).addEventListener('input',renderCart);$(i).addEventListener('change',renderCart)});
+$('send').addEventListener('click',e=>{if($('send').getAttribute('aria-disabled')==='true'){e.preventDefault();$('warn').hidden=false}});
+$('pform').addEventListener('submit',e=>{e.preventDefault();const d=$('p_date').value,ad=$('p_addr').value.trim(),nm=$('p_name').value.trim();let w='';
+ if(!d||!ad||!nm)w=t('w_fill');else{const dt=new Date(d+'T12:00');if(dt-new Date()<48*3600e3)w=t('w_date')}
+ $('pwarn').textContent=w;$('pwarn').hidden=!w;if(w)return;
+ const p=PACKS[$('p_pack').value],fr=$('p_fridge').value==='fridge';
+ const L=[lang==='zh'?'你好，我想预约度假屋套餐：':lang==='en'?'Hi, I would like to book a holiday pack:':'Hola, quiero reservar un pack vacacional:',
+  `${p[1][LI[lang]]} / ${p[1][2]} · ${eur(p[0])}`,(lang==='zh'?'入住日期：':lang==='en'?'Arrival: ':'Llegada: ')+d+' / 入住',(lang==='zh'?'人数：':lang==='en'?'People: ':'Personas: ')+$('p_ppl').value,
+  (fr?t('pf4b'):t('pf4a'))+(fr?' / 进屋放冰箱':' / 放门口'),(lang==='zh'?'地址：':lang==='en'?'Address: ':'Dirección: ')+ad];
+ if($('p_extra').value)L.push((lang==='zh'?'加购/过敏：':lang==='en'?'Extras/allergies: ':'Extras/alergias: ')+$('p_extra').value);
+ L.push((lang==='zh'?'姓名：':lang==='en'?'Name: ':'Nombre: ')+nm);
+ location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'))});
+$('bizBtn').addEventListener('click',e=>{e.currentTarget.href='https://wa.me/'+WA+'?text='+encodeURIComponent(lang==='zh'?'你好，我们是企业客户，想了解合作方式。':lang==='en'?'Hi, we are a business and would like to know more.':'Hola, somos una empresa y queremos más información.')});
+document.querySelectorAll('[data-dlg]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.dlg).showModal()));
+$('waText').textContent='+'+WA.slice(0,2)+' '+WA.slice(2);
+let saved='es';try{saved=localStorage.getItem('lr_lang')||(navigator.language||'').slice(0,2)}catch(e){}
+setLang(LI[saved]!==undefined?saved:'es');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
