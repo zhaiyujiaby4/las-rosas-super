@@ -103,6 +103,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .add{width:100%;min-height:40px;border-radius:999px;border:2px solid var(--green);background:var(--bg);color:var(--green);font:inherit;font-weight:700;cursor:pointer;margin-top:auto}
 :root[data-theme=dark] .add{color:#8fd1a8;border-color:#8fd1a8}
 .p.on{border-color:var(--green)}
+.case{display:flex;flex-direction:column;gap:6px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}.case .cl{display:flex;flex-direction:column;font-size:14px;line-height:1.3}.case .cl span{color:var(--green);font-weight:700}:root[data-theme=dark] .case .cl span{color:#8fd1a8}.p>.qty,.p>.add{margin-top:auto}.case .add{margin-top:0;background:var(--green2)}
 .empty{grid-column:1/-1;color:var(--mute);padding:20px 0}
 .prog{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:8px}.prog div{height:100%;background:var(--green);width:0;transition:width .3s}
 .slots{display:flex;gap:6px;flex-wrap:wrap}.slots button{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;cursor:pointer;min-height:44px}
@@ -313,7 +314,7 @@ ft1:'Las Rosas, Arona, Tenerife',ft2:'WhatsApp',ft3:'Opening hours',ft4:'Hours t
 lgt:'Owner: <span class="blank">name or company</span> · Tax ID (NIF): <span class="blank">to be added</span> · Address: <span class="blank">to be added</span>, 38631 Arona, Santa Cruz de Tenerife · Contact: WhatsApp.',
 pvt:'We use your name, phone and address only to prepare and deliver your order. Offer messages are optional and you can unsubscribe at any time. You can ask us to delete your data, except what the law requires us to keep (for example, invoices). Controller: <span class="blank">name or company</span>.',cl:'Close',
 w_min:'Delivery from €30. Under that, choose pick-up.',w_empty:'Add at least one product.',w_other:'Other areas: we confirm the fee on WhatsApp.',w_date:'Please book at least 48 hours ahead.',w_fill:'Please fill in date, address and name.',free:'Free',ask:'To confirm',
-all:'All',per:'pack',offers:'Offers',add:'Add',rep:'Repeat my last order',mb:'View order',none:'Not found. Add it in the note.',items:'items',p_min:'Add {x} more for delivery',p_free:'Add {x} more for free delivery',p_ok:'Free delivery',slot:'Next delivery days (order by 12:00)'},
+all:'All',per:'pack',offers:'Offers',add:'Add',addc:'Add case',cs:'Case of {n}',pu:'each',cb:'Case price',rep:'Repeat my last order',mb:'View order',none:'Not found. Add it in the note.',items:'items',p_min:'Add {x} more for delivery',p_free:'Add {x} more for free delivery',p_ok:'Free delivery',slot:'Next delivery days (order by 12:00)'},
 zh:{note:'草稿：WhatsApp 号码和价格都是示例。',nav1:'怎么下单',nav2:'选货下单',nav3:'度假屋套餐',nav4:'企业客户',
 h1:'Las Rosas 的社区超市，现在也送货上门',hp:'在网页上选好商品，用 WhatsApp 发给我们，可以到店自提，也可以送货上门。',b1:'开始选货',b2:'度假屋冰箱套餐',
 f1:'<b>到店自提</b>免费',f2:'<b>送货</b>周二到周六 17–19 点',f3:'<b>起送</b> 30 欧元',
@@ -329,8 +330,8 @@ ft1:'Las Rosas, Arona, Tenerife',ft2:'WhatsApp',ft3:'营业时间',ft4:'营业�
 lgt:'经营者：<span class="blank">姓名或公司名</span> · 税号 NIF：<span class="blank">待补</span> · 地址：<span class="blank">待补</span>，38631 Arona, Santa Cruz de Tenerife · 联系方式：WhatsApp。',
 pvt:'你的姓名、电话和地址只用来备货和送货。优惠消息可选，随时可以退订。你可以要求删除资料，但法律要求保留的（例如发票）除外。负责人：<span class="blank">姓名或公司名</span>。',cl:'关闭',
 w_min:'满 30 欧元才送货，不到 30 欧元请选到店自提。',w_empty:'请至少选一样商品。',w_other:'其他地区：送货费在 WhatsApp 上确认。',w_date:'请至少提前 48 小时预约。',w_fill:'请填入住日期、地址和姓名。',free:'免费',ask:'待确认',
-all:'全部',per:'套餐',offers:'优惠',add:'加入',rep:'再来一单（上次的订单）',mb:'查看订单',none:'没找到，可以写在备注里。',items:'件',p_min:'再买 {x} 就能送货',p_free:'再买 {x} 免运费',p_ok:'已免运费',slot:'最近的送货日（当天 12 点前下单）'}};
-const ES={offers:'Ofertas',add:'Añadir',rep:'Repetir mi último pedido',mb:'Ver pedido',none:'No lo encontramos. Añádelo en la nota.',items:'productos',p_min:'Te faltan {x} para la entrega a domicilio',p_free:'Te faltan {x} para el envío gratis',p_ok:'Envío gratis',slot:'Próximos días de entrega (pide antes de las 12:00)',w_min:'Entrega a partir de 30 €. Por debajo, elige recogida.',w_empty:'Añade al menos un producto.',w_other:'Otras zonas: te confirmamos el envío por WhatsApp.',w_date:'Reserva con al menos 48 horas de antelación.',w_fill:'Rellena fecha, dirección y nombre.',free:'Gratis',ask:'A confirmar',all:'Todo',per:'pack'};
+all:'全部',per:'套餐',offers:'优惠',add:'加入',addc:'整箱加入',cs:'整箱 {n} 个',pu:'/个',cb:'整箱更便宜',rep:'再来一单（上次的订单）',mb:'查看订单',none:'没找到，可以写在备注里。',items:'件',p_min:'再买 {x} 就能送货',p_free:'再买 {x} 免运费',p_ok:'已免运费',slot:'最近的送货日（当天 12 点前下单）'}};
+const ES={offers:'Ofertas',add:'Añadir',addc:'Añadir caja',cs:'Caja de {n}',pu:'/ud',cb:'Precio por caja',rep:'Repetir mi último pedido',mb:'Ver pedido',none:'No lo encontramos. Añádelo en la nota.',items:'productos',p_min:'Te faltan {x} para la entrega a domicilio',p_free:'Te faltan {x} para el envío gratis',p_ok:'Envío gratis',slot:'Próximos días de entrega (pide antes de las 12:00)',w_min:'Entrega a partir de 30 €. Por debajo, elige recogida.',w_empty:'Añade al menos un producto.',w_other:'Otras zonas: te confirmamos el envío por WhatsApp.',w_date:'Reserva con al menos 48 horas de antelación.',w_fill:'Rellena fecha, dirección y nombre.',free:'Gratis',ask:'A confirmar',all:'Todo',per:'pack'};
 // 抓取页面里的西语原文作为 es 词典
 document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(!(k in T.es))T.es[k]=e.innerHTML});
 document.querySelectorAll('[data-tp]').forEach(e=>{T.es[e.dataset.tp]=e.placeholder});
@@ -340,9 +341,9 @@ const COL={fresh:'#3d8b4f',dairy:'#4a7fb0',pantry:'#b07a2a',drinks:'#2a8f9a',hom
 // [类别, 西语, 英语, 中文, 示例价]
 const P=[
 ['fresh','Plátanos de Canarias (1 kg)','Canary bananas (1 kg)','加那利香蕉（1 公斤）',2.2,2.6],['fresh','Tomates (1 kg)','Tomatoes (1 kg)','番茄（1 公斤）',2.4],['fresh','Patatas (2 kg)','Potatoes (2 kg)','土豆（2 公斤）',2.9],['fresh','Cebollas (1 kg)','Onions (1 kg)','洋葱（1 公斤）',1.6],['fresh','Lechuga','Lettuce','生菜',1.1],['fresh','Manzanas (1 kg)','Apples (1 kg)','苹果（1 公斤）',2.5],['fresh','Pechuga de pollo (500 g)','Chicken breast (500 g)','鸡胸肉（500 克）',4.2],
-['dairy','Leche entera (1 L)','Whole milk (1 L)','全脂牛奶（1 升）',1.15],['dairy','Huevos (12)','Eggs (12)','鸡蛋（12 个）',3.1],['dairy','Yogur natural (4)','Natural yoghurt (4)','原味酸奶（4 杯）',1.6],['dairy','Mantequilla (250 g)','Butter (250 g)','黄油（250 克）',2.8],['dairy','Queso en lonchas','Sliced cheese','奶酪片',2.3],['dairy','Jamón cocido en lonchas','Sliced ham','火腿片',2.5],
+['dairy','Leche entera (1 L)','Whole milk (1 L)','全脂牛奶（1 升）',1.15,0,[6,6]],['dairy','Huevos (12)','Eggs (12)','鸡蛋（12 个）',3.1],['dairy','Yogur natural (4)','Natural yoghurt (4)','原味酸奶（4 杯）',1.6],['dairy','Mantequilla (250 g)','Butter (250 g)','黄油（250 克）',2.8],['dairy','Queso en lonchas','Sliced cheese','奶酪片',2.3],['dairy','Jamón cocido en lonchas','Sliced ham','火腿片',2.5],
 ['pantry','Pan de molde','Sliced bread','吐司面包',1.9],['pantry','Arroz (1 kg)','Rice (1 kg)','大米（1 公斤）',1.7],['pantry','Pasta (500 g)','Pasta (500 g)','意面（500 克）',1.1],['pantry','Tomate frito','Tomato sauce','番茄酱',1.2],['pantry','Aceite de oliva (1 L)','Olive oil (1 L)','橄榄油（1 升）',8.9,9.9],['pantry','Café molido (250 g)','Ground coffee (250 g)','咖啡粉（250 克）',3.6],['pantry','Azúcar (1 kg)','Sugar (1 kg)','白糖（1 公斤）',1.4],['pantry','Galletas','Biscuits','饼干',1.8],
-['drinks','Agua (6 × 1,5 L)','Water (6 × 1.5 L)','矿泉水（6 × 1.5 升）',3.2],['drinks','Zumo de naranja (1 L)','Orange juice (1 L)','橙汁（1 升）',1.9],['drinks','Refresco de cola (2 L)','Cola (2 L)','可乐（2 升）',2.1],['drinks','Agua con gas (1 L)','Sparkling water (1 L)','气泡水（1 升）',0.9],
+['drinks','Agua (6 × 1,5 L)','Water (6 × 1.5 L)','矿泉水（6 × 1.5 升）',3.2],['drinks','Zumo de naranja (1 L)','Orange juice (1 L)','橙汁（1 升）',1.9],['drinks','Refresco de cola (2 L)','Cola (2 L)','可乐（2 升）',2.1,0,[6,10.8]],['drinks','Agua con gas (1 L)','Sparkling water (1 L)','气泡水（1 升）',0.9,0,[12,9]],
 ['home','Papel higiénico (6)','Toilet paper (6)','卫生纸（6 卷）',3.4],['home','Papel de cocina (2)','Kitchen roll (2)','厨房纸（2 卷）',2.2],['home','Lavavajillas','Washing-up liquid','洗洁精',1.9],['home','Bolsas de basura','Bin bags','垃圾袋',1.8],['home','Protector solar 50','Sun cream SPF 50','防晒霜 SPF50',9.5],
 ['spec','Mojo picón','Mojo picón sauce','加那利 mojo 辣酱',2.9],['spec','Queso canario','Canarian cheese','加那利奶酪',6.5,7.5],['spec','Salsa de soja','Soy sauce','酱油',2.6],['spec','Fideos de arroz','Rice noodles','米粉',1.9]];
 const ICO={fresh:'<path d="M24 10c-8 0-13 7-13 15s6 15 13 15 13-7 13-15-5-15-13-15z" fill="#fff"/><path d="M24 10c0-4 3-6 6-6" stroke="#fff" stroke-width="3" fill="none"/>',dairy:'<path d="M17 6h14v6l4 6v24H13V18l4-6z" fill="#fff"/><rect x="13" y="24" width="22" height="8" fill="currentColor" opacity=".35"/>',pantry:'<rect x="12" y="14" width="24" height="28" rx="3" fill="#fff"/><rect x="15" y="6" width="18" height="8" rx="2" fill="#fff" opacity=".8"/>',drinks:'<path d="M20 4h8v8l4 6v24H16V18l4-6z" fill="#fff"/>',home:'<circle cx="24" cy="24" r="14" fill="#fff"/><circle cx="24" cy="24" r="5" fill="currentColor" opacity=".4"/>',spec:'<path d="M24 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff"/>'};
@@ -362,11 +363,16 @@ function setLang(l){lang=l;document.documentElement.lang=l==='zh'?'zh-CN':l;
  try{localStorage.setItem('lr_lang',l)}catch(e){}
  renderCats();renderGrid();renderCart();renderPacks()}
 function renderCats(){const keys=['all','offers',...Object.keys(CAT)];$('cats').innerHTML=keys.map(k=>`<button data-c="${k}" aria-pressed="${k===cat}">${esc(k==='all'||k==='offers'?t(k):CAT[k][LI[lang]])}</button>`).join('')}
+const isC=k=>String(k).endsWith('c'),pi=k=>parseInt(k,10);
+const price=k=>isC(k)?P[pi(k)][6][1]:P[pi(k)][4];
+const lname=(k,l)=>{const p=P[pi(k)],L=LI[l];return p[1+L]+(isC(k)?' · '+T[l].cs.replace('{n}',p[6][0])+(T[l]===T.es?'':''):'')};
+function ctl(k,label){const q=cart[k]||0;return q?`<div class="qty"><button data-i="${k}" data-d="-1" aria-label="−">−</button><output>${q}</output><button data-i="${k}" data-d="1" aria-label="+">+</button></div>`:`<button class="add" data-i="${k}" data-d="1">${esc(label)}</button>`}
 function renderGrid(){const q=$('q').value.trim().toLowerCase();
- const rows=P.map((p,i)=>[p,i]).filter(([p])=>(cat==='all'||p[0]===cat||(cat==='offers'&&p[5]))&&(!q||(p[1]+p[2]+p[3]).toLowerCase().includes(q))).map(([p,i])=>{const n=p[1+LI[lang]];
-  const q2=cart[i]||0;return `<div class="p${q2?' on':''}"><div class="ph" style="background:${COL[p[0]]};color:${COL[p[0]]}">${p[5]?`<span class="badge">−${Math.round((1-p[4]/p[5])*100)}%</span>`:''}<svg viewBox="0 0 48 48" aria-hidden="true">${ICO[p[0]]}</svg></div><div class="n">${esc(n)}</div><div class="pr">${eur(p[4])}${p[5]?`<span class="old">${eur(p[5])}</span>`:''}</div>${q2?`<div class="qty"><button data-i="${i}" data-d="-1" aria-label="−">−</button><output>${q2}</output><button data-i="${i}" data-d="1" aria-label="+">+</button></div>`:`<button class="add" data-i="${i}" data-d="1">${esc(t('add'))}</button>`}</div>`});
+ const rows=P.map((p,i)=>[p,i]).filter(([p])=>(cat==='all'||p[0]===cat||(cat==='offers'&&(p[5]||p[6])))&&(!q||(p[1]+p[2]+p[3]).toLowerCase().includes(q))).map(([p,i])=>{const n=p[1+LI[lang]],c=p[6],on=cart[i]||cart[i+'c'];
+  let box='';if(c){const each=c[1]/c[0],off=Math.round((1-each/p[4])*100);box=`<div class="case"><div class="cl"><b>${esc(t('cs').replace('{n}',c[0]))} · ${eur(c[1])}</b><span>${eur(each)} ${esc(t('pu'))} · −${off}%</span></div>${ctl(i+'c',t('addc'))}</div>`}
+  return `<div class="p${on?' on':''}"><div class="ph" style="background:${COL[p[0]]};color:${COL[p[0]]}">${p[5]?`<span class="badge">−${Math.round((1-p[4]/p[5])*100)}%</span>`:c?`<span class="badge">${esc(t('cb'))}</span>`:''}<svg viewBox="0 0 48 48" aria-hidden="true">${ICO[p[0]]}</svg></div><div class="n">${esc(n)}</div><div class="pr">${eur(p[4])}${c?' <span class="small">'+esc(t('pu'))+'</span>':''}${p[5]?`<span class="old">${eur(p[5])}</span>`:''}</div>${ctl(String(i),t('add'))}${box}</div>`});
  $('grid').innerHTML=rows.length?rows.join(''):`<p class="empty">${esc(t('none'))}</p>`}
-function sub(){return Object.entries(cart).reduce((a,[i,q])=>a+P[i][4]*q,0)}
+function sub(){return Object.entries(cart).reduce((a,[k,q])=>a+price(k)*q,0)}
 function fee(s){if(!$('m_del').checked)return 0;if($('zone').value==='X')return null;if(s<30)return NaN;if(s<50)return 5.9;if(s<80)return 3.9;return 0}
 const HOL=['1-1','1-6','5-1','12-25'];// 节假日不送，家里确认后补全
 let slot='';const DAYS={A:[2,5],B:[3,6]};
@@ -376,7 +382,7 @@ function renderSlots(){const on=$('m_del').checked,list=on?slots():[];$('slots')
  if(!lab.includes(slot))slot=lab[0]||'';$('slots').innerHTML=lab.map(l=>`<button type="button" aria-pressed="${l===slot}">${esc(l)}</button>`).join('');
  const lbl=document.querySelector('label[for=when]');lbl.textContent=list.length?t('slot'):t('wh')}
 function renderCart(){renderSlots();const ids=Object.keys(cart).filter(i=>cart[i]>0);
- $('lines').innerHTML=ids.map(i=>`<li><span>${cart[i]} × ${esc(P[i][1+LI[lang]])}</span><span>${eur(P[i][4]*cart[i])}</span></li>`).join('');
+ $('lines').innerHTML=ids.map(i=>`<li><span>${cart[i]} × ${esc(lname(i,lang))}</span><span>${eur(price(i)*cart[i])}</span></li>`).join('');
  const s=sub(),f=fee(s);$('sub').textContent=eur(s);$('delBox').hidden=!$('m_del').checked;
  let w='';if(!ids.length)w=t('w_empty');else if(Number.isNaN(f))w=t('w_min');else if(f===null)w=t('w_other');
  $('fee').textContent=!$('m_del').checked?t('free'):f===null||Number.isNaN(f)?t('ask'):f===0?t('free'):eur(f);
@@ -387,7 +393,7 @@ function renderCart(){renderSlots();const ids=Object.keys(cart).filter(i=>cart[i
  let last=null;try{last=JSON.parse(localStorage.getItem('lr_last')||'null')}catch(e){}$('repeat').hidden=!last||!!ids.length;$('warn').textContent=w;$('warn').hidden=!w;
  const ok=ids.length&&!Number.isNaN(f);
  const L=[lang==='zh'?'你好，我想下单：':lang==='en'?'Hi, I would like to order:':'Hola, quiero hacer un pedido:'];
- ids.forEach(i=>L.push(`- ${cart[i]} × ${P[i][1+LI[lang]]}${lang==='zh'?'':' ('+P[i][3]+')'}`));
+ ids.forEach(i=>L.push(`- ${cart[i]} × ${lname(i,lang)}${lang==='zh'?'':' ('+lname(i,'zh')+')'}`));
  L.push('','💶 '+eur(s)+(lang==='zh'?'（估算）':lang==='en'?' (estimate)':' (aprox.)'));
  L.push((lang==='zh'?'方式：':lang==='en'?'Mode: ':'Modo: ')+($('m_del').checked?t('m_d')+(lang==='zh'?'':' / 送货上门')+' · '+$('zone').selectedOptions[0].text+' · '+$('addr').value:t('m_p')+(lang==='zh'?'':' / 到店自提')));
  const wv=$('when').hidden?slot:$('when').value;if(wv)L.push((lang==='zh'?'时间：':lang==='en'?'When: ':'Cuándo: ')+wv);
